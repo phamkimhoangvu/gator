@@ -7,6 +7,11 @@ export type Config = {
   currentUserName?: string;
 };
 
+export function getLoggedInUser(): string | undefined {
+  const cfg = readConfig();
+  return cfg.currentUserName;
+}
+
 export function setUser(userName: string): void {
   const cfg = readConfig();
   cfg.currentUserName = userName;

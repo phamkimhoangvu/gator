@@ -1,5 +1,5 @@
-import { setUser } from "../config";
-import { createUser, getUser, resetUser} from "../lib/db/queries/users";
+import { getLoggedInUser, setUser } from "../config";
+import { createUser, getUser, getUsers } from "../lib/db/queries/users";
 
 export async function handlerLogin(cmdName: string, ...args: string[]) {
   if (args.length !== 1) {
@@ -29,4 +29,15 @@ export async function handlerRegister(cmdName: string, ...args: string[]) {
 
   setUser(user.name);
   console.log("User created successfully!");
+}
+
+export async function handlerListUsers() {
+  const users = await getUsers();
+  for (const user of users) {
+    if (user.name === getLoggedInUser()) {
+      console.log(`* ${user.name} (current)`);
+    } else {
+      console.log(`* ${user.name}`);
+    }
+  }
 }
