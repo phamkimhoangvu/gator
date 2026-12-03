@@ -17,7 +17,7 @@ export async function runCommand(
 ): Promise<void> {
   const handler = registry[cmdName];
   if (!handler) {
-    throw new Error(`Invalid command: ${cmdName} does not exist.`);
+    throw new Error(`Invalid command: ${cmdName} does not exist`);
   }
   await handler(cmdName, ...args);
 }
