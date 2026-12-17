@@ -1,5 +1,5 @@
 import { readConfig } from "../config";
-import { createFeed } from "../lib/db/queries/feeds";
+import { createFeed, getFeeds } from "../lib/db/queries/feeds";
 import { getUser } from "../lib/db/queries/users";
 import type { Feed, User } from "../lib/db/schema";
 
@@ -23,6 +23,22 @@ export async function handlerAddFeed(cmdName: string, ...args: string[]) {
     throw new Error(`Failed to create feed ${name}`);
   }
   printFeed(feed, user);
+}
+
+export async function handlerFeeds(_cmdName: string) {
+  const allFeeds = await getFeeds();
+  if (allFeeds.length === 0) {
+    console.log("No feeds found.");
+    return;
+  }
+
+  console.log(`Found ${allFeeds.length} feeds:\n`);
+  for (const feed of allFeeds) {
+    console.log(`* Name:  ${feed.feedName}`);
+    console.log(`* URL:   ${feed.url}`);
+    console.log(`* User:  ${feed.userName}`);
+    console.log("");
+  }
 }
 
 function printFeed(feed: Feed, user: User) {

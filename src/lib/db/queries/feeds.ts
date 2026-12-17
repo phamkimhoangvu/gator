@@ -1,5 +1,6 @@
 import { db } from "..";
-import { feeds } from "../schema";
+import { feeds, users } from "../schema";
+import { eq } from "drizzle-orm";
 import { firstOrUndefined } from "./utils";
 
 export async function createFeed(name: string, url: string, userId: string) {
@@ -12,4 +13,16 @@ export async function createFeed(name: string, url: string, userId: string) {
     })
     .returning();
   return firstOrUndefined(result);
+}
+
+export async function getFeeds() {
+  const result = await db
+    .select({
+      feedName: feeds.name,
+      url: feeds.url,
+      userName: users.name,
+    })
+    .from(feeds)
+    .innerJoin(users, eq(feeds.userId, users.id));
+  return result;
 }
